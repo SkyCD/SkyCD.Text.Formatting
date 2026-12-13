@@ -3,9 +3,9 @@
         <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>disable</ImplicitUsings>
         <Nullable>enable</Nullable>
-        <PackageVersion>1.0.0</PackageVersion>
+        <Version>1.1.0</Version>
         <Authors>SkyCD</Authors>
-        <Description>Reusable byte-size parsing and formatting for .NET.</Description>
+        <Description>Reusable byte-size parsing and export value formatting for .NET.</Description>
         <PackageLicenseExpression>BSD-2-Clause</PackageLicenseExpression>
         <RepositoryUrl>https://github.com/SkyCD/SkyCD</RepositoryUrl>
         <RepositoryType>git</RepositoryType>
