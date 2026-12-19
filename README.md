@@ -69,9 +69,15 @@ ExportValueFormatting.FormatTimestamp("02|01|2026", null,           // "2026-01-
 ExportValueFormatting.ToInvariantText(true);                        // "True"
 ```
 
-No type here is disposable and no member is asynchronous; the classes keep no mutable state a caller has to protect. `ByteSizeParser` and `SizeFormatting` return `false` and set `bytes` to `0` when the text is not a size, and `TryParseExactBytes` declares a non-nullable `string` without checking it. Overflow does not throw either: `TryParseBytes` returns `false` for a value above `long.MaxValue` unless you pass `clampOverflow: true`, which saturates at that limit. `TryParseBytes` reads the amount as a `double`, so use `TryParseExactBytes`, which computes in `decimal`, when whole-byte precision beyond 2^53 matters. Units are 1024-based, `KB` and `KiB` mean the same thing, `allowIecUnits: false` rejects the IEC spellings, and an unknown unit fails unless `unknownUnitAsBytes: true` treats it as one byte. The two `TryParseBytes` methods are different: `ByteSizeParser.TryParseBytes` takes amount and unit in separate arguments, while `SizeFormatting.TryParseBytes` takes one string and defers to Humanizer.
-
-For exports, `culture: null` means invariant output, round-trip `"R"` for doubles and ISO-8601 `"o"` for dates; a supplied `CultureInfo` produces grouped numbers and that culture's general date pattern. A missing value returns `null` rather than an empty string. Timestamp text is matched only against the `acceptedFormats` you pass, normalized to UTC, and returned trimmed when nothing matches. `SizeFormatting.FormatBytes` calls Humanizer without a provider when you leave `formatProvider` out, so it follows `CultureInfo.CurrentCulture`; pass `CultureInfo.InvariantCulture` or use `FormatBytesInvariant` for output that does not change with the machine.
+- No type here is disposable and no member is asynchronous; the classes keep no mutable state a caller has to protect.
+- `ByteSizeParser` and `SizeFormatting` return `false` and set `bytes` to `0` when the text is not a size, and `TryParseExactBytes` declares a non-nullable `string` without checking it.
+- Overflow does not throw either: `TryParseBytes` returns `false` for a value above `long.MaxValue` unless you pass `clampOverflow: true`, which saturates at that limit.
+- `TryParseBytes` reads the amount as a `double`, so use `TryParseExactBytes`, which computes in `decimal`, when whole-byte precision beyond 2^53 matters.
+- Units are 1024-based; `KB` and `KiB` mean the same thing, `allowIecUnits: false` rejects the IEC spellings, and an unknown unit fails unless `unknownUnitAsBytes: true` treats it as one byte.
+- The two `TryParseBytes` methods are different: `ByteSizeParser.TryParseBytes` takes amount and unit in separate arguments, while `SizeFormatting.TryParseBytes` takes one string and defers to Humanizer.
+- For exports, `culture: null` means invariant output, round-trip `"R"` for doubles and ISO-8601 `"o"` for dates; a supplied `CultureInfo` produces grouped numbers and that culture's general date pattern. A missing value returns `null` rather than an empty string.
+- Timestamp text is matched only against the `acceptedFormats` you pass, normalized to UTC, and returned trimmed when nothing matches.
+- `SizeFormatting.FormatBytes` calls Humanizer without a provider when you leave `formatProvider` out, so it follows `CultureInfo.CurrentCulture`; pass `CultureInfo.InvariantCulture` or use `FormatBytesInvariant` for output that does not change with the machine.
 
 ## Testing & Quality
 
