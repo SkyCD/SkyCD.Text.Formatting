@@ -99,7 +99,6 @@ The job runs on `ubuntu-latest` only, with no operating-system matrix, and the w
 - Commit messages begin with the issue number in brackets, for example `[12] Fix relative UNC path handling`.
 - Pull requests target `main`, start with `Fixes #<issue-number>: <issue title>`, and list the commands you ran from [Testing & Quality](#testing--quality).
 - Before committing, run `dotnet format SkyCD.Text.Formatting.slnx --verify-no-changes`; CI runs the same check without the solution path.
-- New NuGet dependencies must pass the SkyCD license gate, which rejects GPL, LGPL, AGPL, SSPL-1.0 and CC-BY-NC: <https://github.com/SkyCD/SkyCD/blob/main/docs/legal/dependency-policy.md>.
 
 The repository and the package are BSD-2-Clause; `LICENSE` covers the source and the file is packed into the `.nupkg` alongside `README.md`.
 
