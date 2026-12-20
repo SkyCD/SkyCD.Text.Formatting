@@ -3,16 +3,21 @@
         <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>disable</ImplicitUsings>
         <Nullable>enable</Nullable>
-        <Version>1.1.0</Version>
+        <Version>1.1.1</Version>
         <Authors>SkyCD</Authors>
+        <PackageTags>formatting;humanizer;byte-size;parsing;dates;numbers;culture;export</PackageTags>
+        <PackageIcon>package-icon.png</PackageIcon>
         <Description>Reusable byte-size parsing and export value formatting for .NET.</Description>
         <PackageLicenseExpression>BSD-2-Clause</PackageLicenseExpression>
-        <RepositoryUrl>https://github.com/SkyCD/SkyCD</RepositoryUrl>
+        <RepositoryUrl>https://github.com/SkyCD/SkyCD.Text.Formatting</RepositoryUrl>
         <RepositoryType>git</RepositoryType>
         <PackageReadmeFile>README.md</PackageReadmeFile>
     </PropertyGroup>
     <ItemGroup>
         <None Include="../../LICENSE;../../README.md" Pack="true" PackagePath="/" />
         <PackageReference Include="Humanizer.Core" Version="3.0.10"/>
+    </ItemGroup>
+    <ItemGroup>
+        <None Update="package-icon.png" Pack="true" PackagePath="/" />
     </ItemGroup>
 </Project>

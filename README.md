@@ -15,16 +15,13 @@ SkyCD.Text.Formatting turns the size text a person types into a number a program
 
 ## Installation
 
-### From the SkyCD NuGet feed
+### From NuGet.org
 
-The publish job in `.github/workflows/ci.yml` pushes the package to GitHub Packages on every `v*` tag. GitHub Packages needs a token with `read:packages` scope even for public packages, so add the feed and then supply credentials, for example in a `NuGet.config` under `<packageSourceCredentials><skycd>`, or with `dotnet nuget update source skycd --username <github-user> --password <token>`. Map the source to the `SkyCD.*` package identifiers with a `<packageSourceMapping>` entry so the token is never sent to nuget.org.
+The package is published to [NuGet.org](https://www.nuget.org/packages/SkyCD.Text.Formatting) through Trusted Publishing.
 
-```powershell
-dotnet nuget add source https://nuget.pkg.github.com/SkyCD/index.json --name skycd
-dotnet add package SkyCD.Text.Formatting --version 1.1.0
+```sh
+dotnet add package SkyCD.Text.Formatting --version 1.1.1
 ```
-
-`1.1.0` is the newest tag in the repository. The package is not listed on nuget.org.
 
 ### From source
 
@@ -90,7 +87,7 @@ dotnet test SkyCD.Text.Formatting.slnx -c Release --no-restore
 dotnet pack src/SkyCD.Text.Formatting -c Release --no-restore -o artifacts
 ```
 
-The job runs on `ubuntu-latest` only, with no operating-system matrix, and the workflow installs the .NET SDK version it pins through `actions/setup-dotnet@v6`. `Directory.Build.props` sets `Nullable` and `RestorePackagesWithLockFile` for every project and fixes the single target framework, `src/SkyCD.Text.Formatting/SkyCD.Text.Formatting.csproj` and `tests/SkyCD.Text.Formatting.Tests/SkyCD.Text.Formatting.Tests.csproj` each repeat `Nullable` and set `ImplicitUsings` to `disable`, and the library project's one dependency is `Humanizer.Core` 3.0.10, whose resolved version and content hash are recorded in the committed lock files. Tests live in `tests/SkyCD.Text.Formatting.Tests` and use xUnit 2.9.3 with `Microsoft.NET.Test.Sdk` 18.11.0 and `coverlet.collector` 10.1.0: 17 test methods, 10 `[Fact]` and 7 `[Theory]` carrying 26 `[InlineData]` rows. There is no warnings-as-errors or analyzer configuration in the repository, so formatting and lock-mode restore are the only static gates. Pushing a `v*` tag adds two checks, that the tag equals `v$(PackageVersion)` and that `HEAD` is an ancestor of `origin/main`, then uploads the `.nupkg` as an artifact and publishes it to `https://nuget.pkg.github.com/SkyCD/index.json`. The workflow does not create a GitHub release, and there is no SBOM gate here.
+The package job runs on Linux, Windows and macOS ARM64, and the workflow installs the .NET SDK version it pins through `actions/setup-dotnet@v6`. `Directory.Build.props` sets `Nullable` and `RestorePackagesWithLockFile` for every project and fixes the single target framework, `src/SkyCD.Text.Formatting/SkyCD.Text.Formatting.csproj` and `tests/SkyCD.Text.Formatting.Tests/SkyCD.Text.Formatting.Tests.csproj` each repeat `Nullable` and set `ImplicitUsings` to `disable`, and the library project's one dependency is `Humanizer.Core` 3.0.10, whose resolved version and content hash are recorded in the committed lock files. Tests live in `tests/SkyCD.Text.Formatting.Tests` and use xUnit 2.9.3 with `Microsoft.NET.Test.Sdk` 18.11.0 and `coverlet.collector` 10.1.0: 17 test methods, 10 `[Fact]` and 7 `[Theory]` carrying 26 `[InlineData]` rows. There is no warnings-as-errors or analyzer configuration in the repository, so formatting and lock-mode restore are the only static gates. Pushing a `v*` tag adds two checks, that the tag equals `v$(PackageVersion)` and that `HEAD` is an ancestor of `origin/main`, then uploads the `.nupkg` as an artifact and publishes it to NuGet.org using Trusted Publishing. The workflow does not create a GitHub release, and there is no SBOM gate here.
 
 ## Contributing
 
