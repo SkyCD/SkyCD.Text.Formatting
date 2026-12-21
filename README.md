@@ -20,7 +20,7 @@ SkyCD.Text.Formatting turns the size text a person types into a number a program
 The package is published to [NuGet.org](https://www.nuget.org/packages/SkyCD.Text.Formatting) through Trusted Publishing.
 
 ```sh
-dotnet add package SkyCD.Text.Formatting --version 1.1.2
+dotnet add package SkyCD.Text.Formatting --version 1.1.4
 ```
 
 ### From source
@@ -39,7 +39,7 @@ Both projects commit a packages.lock.json, so keep --locked-mode until you add a
 
 ## Usage
 
-Three entry points cover the package: parse a size, render a size, format values for export.
+The package can parse and render sizes, format durations, and format values for export.
 
 ```csharp
 using System.Globalization;
@@ -56,6 +56,10 @@ SizeFormatting.FormatBytes(1536);                                   // "1.5 KB"
 SizeFormatting.FormatBytes(1536, removeSpace: true);                // "1.5KB"
 SizeFormatting.FormatBytesInvariant(1536);                          // "1.5 KB", ignores CurrentCulture
 SizeFormatting.TryParseBytes("1KB", out var raw);                   // true, 1024
+```
+
+```csharp
+TimeFormatting.FormatDuration(TimeSpan.FromSeconds(90)); // "1 minute 30 seconds"
 ```
 
 ```csharp
