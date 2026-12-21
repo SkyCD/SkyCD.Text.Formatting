@@ -6,11 +6,11 @@
 
 # SkyCD.Text.Formatting
 
-SkyCD.Text.Formatting turns the size text a person types into a number a program can use, and turns numbers and dates back into text a reader understands. Typing `1054 GB` into a capacity field becomes 1131723882496 bytes, and a size can be shown again as `1.5 KB`. When a program writes rows out as text, such as a CSV or JSON export, the same library keeps amounts and timestamps in the format the reader expects instead of the format the machine stored.
+SkyCD.Text.Formatting turns the size text a person types into a number a program can use, and turns numbers and dates back into text a reader understands. Typing 1054 GB into a capacity field becomes 1131723882496 bytes, and a size can be shown again as 1.5 KB. When a program writes rows out as text, such as a CSV or JSON export, the same library keeps amounts and timestamps in the format the reader expects instead of the format the machine stored.
 
 ## Why this library?
 
-- Reading a size that a person typed is the awkward part, and the calls are already made here. The localized parse treats the last separator as the decimal point rather than trusting the current culture, so `1.054,4` and `1,054.4` both mean 1054.4 and `1,5` means 1.5, a unit can be written without a space, and a result too large for `long` is a failed parse unless you ask for it to saturate at the limit.
+- Reading a size that a person typed is the awkward part, and the calls are already made here. The localized parse treats the last separator as the decimal point rather than trusting the current culture, so 1.054,4 and 1,054.4 both mean 1054.4 and 1,5 means 1.5, a unit can be written without a space, and a result too large for long is a failed parse unless you ask for it to saturate at the limit.
 - The export helpers give every row the same shape. A missing value comes out as no value instead of an empty cell, numbers and dates round-trip when you pass no culture and group for a reader when you do, and timestamp text is reformatted only when it matches one of the formats you list, so ambiguous day-and-month input is passed through untouched instead of guessed.
 
 ## Installation
@@ -20,12 +20,12 @@ SkyCD.Text.Formatting turns the size text a person types into a number a program
 The package is published to [NuGet.org](https://www.nuget.org/packages/SkyCD.Text.Formatting) through Trusted Publishing.
 
 ```sh
-dotnet add package SkyCD.Text.Formatting --version 1.1.1
+dotnet add package SkyCD.Text.Formatting --version 1.1.2
 ```
 
 ### From source
 
-Use the current .NET SDK; the repository has no `global.json` pinning one. The library project has no project reference and no platform-specific code, so restoring it needs nothing beyond [`Humanizer.Core`](https://github.com/Humanizr/Humanizer).
+Use the current .NET SDK; the repository has no global.json pinning one. The library project has no project reference and no platform-specific code, so restoring it needs nothing beyond [Humanizer.Core](https://github.com/Humanizr/Humanizer).
 
 ```sh
 git clone https://github.com/SkyCD/SkyCD.Text.Formatting.git
@@ -35,7 +35,7 @@ dotnet pack src/SkyCD.Text.Formatting -c Release -o artifacts
 dotnet nuget add source "$PWD/artifacts" --name skycd-text-formatting-local
 ```
 
-Both projects commit a `packages.lock.json`, so keep `--locked-mode` until you add a dependency, which regenerates the lock files.
+Both projects commit a packages.lock.json, so keep --locked-mode until you add a dependency, which regenerates the lock files.
 
 ## Usage
 
@@ -67,18 +67,18 @@ ExportValueFormatting.ToInvariantText(true);                        // "True"
 ```
 
 - No type here is disposable and no member is asynchronous; the classes keep no mutable state a caller has to protect.
-- `ByteSizeParser` and `SizeFormatting` return `false` and set `bytes` to `0` when the text is not a size, and `TryParseExactBytes` declares a non-nullable `string` without checking it.
-- Overflow does not throw either: `TryParseBytes` returns `false` for a value above `long.MaxValue` unless you pass `clampOverflow: true`, which saturates at that limit.
-- `TryParseBytes` reads the amount as a `double`, so use `TryParseExactBytes`, which computes in `decimal`, when whole-byte precision beyond 2^53 matters.
-- Units are 1024-based; `KB` and `KiB` mean the same thing, `allowIecUnits: false` rejects the IEC spellings, and an unknown unit fails unless `unknownUnitAsBytes: true` treats it as one byte.
-- The two `TryParseBytes` methods are different: `ByteSizeParser.TryParseBytes` takes amount and unit in separate arguments, while `SizeFormatting.TryParseBytes` takes one string and defers to Humanizer.
-- For exports, `culture: null` means invariant output, round-trip `"R"` for doubles and ISO-8601 `"o"` for dates; a supplied `CultureInfo` produces grouped numbers and that culture's general date pattern. A missing value returns `null` rather than an empty string.
-- Timestamp text is matched only against the `acceptedFormats` you pass, normalized to UTC, and returned trimmed when nothing matches.
-- `SizeFormatting.FormatBytes` calls Humanizer without a provider when you leave `formatProvider` out, so it follows `CultureInfo.CurrentCulture`; pass `CultureInfo.InvariantCulture` or use `FormatBytesInvariant` for output that does not change with the machine.
+- ByteSizeParser and SizeFormatting return false and set bytes to 0 when the text is not a size, and TryParseExactBytes declares a non-nullable string without checking it.
+- Overflow does not throw either: TryParseBytes returns false for a value above long.MaxValue unless you pass clampOverflow: true, which saturates at that limit.
+- TryParseBytes reads the amount as a double, so use TryParseExactBytes, which computes in decimal, when whole-byte precision beyond 2^53 matters.
+- Units are 1024-based; KB and KiB mean the same thing, allowIecUnits: false rejects the IEC spellings, and an unknown unit fails unless unknownUnitAsBytes: true treats it as one byte.
+- The two TryParseBytes methods are different: ByteSizeParser.TryParseBytes takes amount and unit in separate arguments, while SizeFormatting.TryParseBytes takes one string and defers to Humanizer.
+- For exports, culture: null means invariant output, round-trip "R" for doubles and ISO-8601 "o" for dates; a supplied CultureInfo produces grouped numbers and that culture's general date pattern. A missing value returns null rather than an empty string.
+- Timestamp text is matched only against the acceptedFormats you pass, normalized to UTC, and returned trimmed when nothing matches.
+- SizeFormatting.FormatBytes calls Humanizer without a provider when you leave formatProvider out, so it follows CultureInfo.CurrentCulture; pass CultureInfo.InvariantCulture or use FormatBytesInvariant for output that does not change with the machine.
 
 ## Testing & Quality
 
-`.github/workflows/ci.yml`, display name "Formatting package", runs these steps in order:
+.github/workflows/ci.yml, display name "Formatting package", runs these steps in order:
 
 ```sh
 dotnet restore SkyCD.Text.Formatting.slnx --locked-mode
@@ -87,26 +87,26 @@ dotnet test SkyCD.Text.Formatting.slnx -c Release --no-restore
 dotnet pack src/SkyCD.Text.Formatting -c Release --no-restore -o artifacts
 ```
 
-The package job runs on Linux, Windows and macOS ARM64, and the workflow installs the .NET SDK version it pins through `actions/setup-dotnet@v6`. `Directory.Build.props` sets `Nullable` and `RestorePackagesWithLockFile` for every project and fixes the single target framework, `src/SkyCD.Text.Formatting/SkyCD.Text.Formatting.csproj` and `tests/SkyCD.Text.Formatting.Tests/SkyCD.Text.Formatting.Tests.csproj` each repeat `Nullable` and set `ImplicitUsings` to `disable`, and the library project's one dependency is `Humanizer.Core` 3.0.10, whose resolved version and content hash are recorded in the committed lock files. Tests live in `tests/SkyCD.Text.Formatting.Tests` and use xUnit 2.9.3 with `Microsoft.NET.Test.Sdk` 18.11.0 and `coverlet.collector` 10.1.0: 17 test methods, 10 `[Fact]` and 7 `[Theory]` carrying 26 `[InlineData]` rows. There is no warnings-as-errors or analyzer configuration in the repository, so formatting and lock-mode restore are the only static gates. Pushing a `v*` tag adds two checks, that the tag equals `v$(PackageVersion)` and that `HEAD` is an ancestor of `origin/main`, then uploads the `.nupkg` as an artifact and publishes it to NuGet.org using Trusted Publishing. The workflow does not create a GitHub release, and there is no SBOM gate here.
+The package job runs on Linux, Windows and macOS ARM64, and the workflow installs the .NET SDK version it pins through actions/setup-dotnet@v6. Directory.Build.props sets Nullable and RestorePackagesWithLockFile for every project and fixes the single target framework, src/SkyCD.Text.Formatting/SkyCD.Text.Formatting.csproj and tests/SkyCD.Text.Formatting.Tests/SkyCD.Text.Formatting.Tests.csproj each repeat Nullable and set ImplicitUsings to disable, and the library project's one dependency is Humanizer.Core 3.0.10, whose resolved version and content hash are recorded in the committed lock files. Tests live in tests/SkyCD.Text.Formatting.Tests and use xUnit 2.9.3 with Microsoft.NET.Test.Sdk 18.11.0 and coverlet.collector 10.1.0: 17 test methods, 10 \[Fact\] and 7 \[Theory\] carrying 26 \[InlineData\] rows. There is no warnings-as-errors or analyzer configuration in the repository, so formatting and lock-mode restore are the only static gates. Pushing a v\* tag adds two checks, that the tag equals v$(PackageVersion) and that HEAD is an ancestor of origin/main, then uploads the .nupkg as an artifact and publishes it to NuGet.org using Trusted Publishing. The workflow does not create a GitHub release, and there is no SBOM gate here.
 
 ## Contributing
 
 - Report a bug at <https://github.com/SkyCD/SkyCD.Text.Formatting/issues/new> with the package version, the operating system, and a minimal repro. For symptoms inside SkyCD itself, file it on <https://github.com/SkyCD/SkyCD/issues> instead.
-- Fix something: open an issue first when none covers it, then branch from `main` as `<issue>-<short-slug>` and keep one issue per branch.
-- Commit messages begin with the issue number in brackets, for example `[12] Fix relative UNC path handling`.
-- Pull requests target `main`, start with `Fixes #<issue-number>: <issue title>`, and list the commands you ran from [Testing & Quality](#testing--quality).
-- Before committing, run `dotnet format SkyCD.Text.Formatting.slnx --verify-no-changes`; CI runs the same check without the solution path.
+- Fix something: open an issue first when none covers it, then branch from main as \<issue\>-\<short-slug\> and keep one issue per branch.
+- Commit messages begin with the issue number in brackets, for example \[12\] Fix relative UNC path handling.
+- Pull requests target main, start with Fixes #\<issue-number\>: \<issue title\>, and list the commands you ran from [Testing & Quality](#testing--quality).
+- Before committing, run dotnet format SkyCD.Text.Formatting.slnx --verify-no-changes; CI runs the same check without the solution path.
 
-The repository and the package are BSD-2-Clause; `LICENSE` covers the source and the file is packed into the `.nupkg` alongside `README.md`.
+The repository and the package are BSD-2-Clause; LICENSE covers the source and the file is packed into the .nupkg alongside README.md.
 
 ## Third-party licenses
 
 | Component | Role here | License | Upstream |
 | --- | --- | --- | --- |
-| [Humanizer.Core](https://github.com/Humanizr/Humanizer) | the `Bytes().Humanize()` rendering in `SizeFormatting` and the `ByteSize` type its `TryParseBytes` parses with | MIT | Humanizr/Humanizer |
+| [Humanizer.Core](https://github.com/Humanizr/Humanizer) | the Bytes().Humanize() rendering in SizeFormatting and the ByteSize type its TryParseBytes parses with | MIT | Humanizr/Humanizer |
 
-The MIT string was read from `license.txt` in the upstream repository, which holds the .NET Foundation MIT
-grant for the library followed by the notices for the snippets it absorbed. Everything else in `src/` is
+The MIT string was read from license.txt in the upstream repository, which holds the .NET Foundation MIT
+grant for the library followed by the notices for the snippets it absorbed. Everything else in src/ is
 original work under the license above, the remaining types come from the base class library, and the test
 packages named under [Testing & Quality](#testing--quality) are not shipped. This repository has no
-`THIRD-PARTY-NOTICES` file, no bundled artwork, and no native asset.
+THIRD-PARTY-NOTICES file, no bundled artwork, and no native asset.
