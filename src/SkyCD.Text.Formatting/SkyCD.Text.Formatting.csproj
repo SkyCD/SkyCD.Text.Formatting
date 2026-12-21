@@ -3,7 +3,7 @@
         <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>disable</ImplicitUsings>
         <Nullable>enable</Nullable>
-        <Version>1.1.1</Version>
+        <Version>1.1.2</Version>
         <Authors>SkyCD</Authors>
         <PackageTags>formatting;humanizer;byte-size;parsing;dates;numbers;culture;export</PackageTags>
         <PackageIcon>package-icon.png</PackageIcon>
